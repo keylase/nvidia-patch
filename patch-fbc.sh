@@ -313,6 +313,10 @@ patch_common () {
         echo "Using manually entered nvidia driver version: $driver_version"
     else
         NVIDIA_SMI="$(command -v nvidia-smi || true)"
+        # Gentoo installs nvidia-smi to /opt/bin, which root's PATH may not include
+        if [[ ! "$NVIDIA_SMI" && -x /opt/bin/nvidia-smi ]] ; then
+            NVIDIA_SMI=/opt/bin/nvidia-smi
+        fi
         if [[ ! "$NVIDIA_SMI" ]] ; then
             echo 'nvidia-smi utility not found. Probably driver is not installed.'
             exit 1
